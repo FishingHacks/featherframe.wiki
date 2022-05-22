@@ -41,3 +41,12 @@ import {render, html, useState, useIDState} from "/framework";
         <button onclick=${()=>setCountTwo(countTwo - 1)}>-1</button>
         `
 ```
+
+## Including JS and CSS files
+```js
+import { requireScript, requireCSS } from "/framework";
+
+requireScript("path-to-script")
+requireCSS("path-to-css");
+```
+why I don't use <link ...>/<script src="...">? For some reason HTM won't treat these tags like the normal tags, so you will run into an Error if you use them like that. 
