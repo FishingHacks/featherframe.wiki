@@ -1,15 +1,15 @@
 # The File structure
 
-public/         <- This is the public directory. It will be mounted to /. Put all files in here, that should be send to the browser
+**🔴DANGER⚠️: Files and Folders that start with *, will expose the contents to the end-user in some way. DO NOT, and I repeat DO NOT put any private information there. Everyone with access to the webpage will be able to see everything in there. The '*' does not count to the folders name.**
 
-public/pages    <- Here belong the pages, that don't use express
+*public/         <- This is the public directory. It will be mounted to /. Put all files in here, that should be sent to the browser. **DO NOT put private information in here.**
 
-public/packages <- Here should go the packages (iex. ffhooks)
+*public/pages    <- Here belong the pages, that don't use express. Everything will be exposed to the end-user, so **DO NOT put private information in there**
 
-middleware/     <- Here goes the Middleware
+middleware/     <- Here goes the Middleware. Should call the next-function
 
-pages/          <- Every js-file in here will be handled as a express endpoint.
+pages/          <- Every js-file in here will be handled as an express endpoint. Do not send private information. They can contain private information as the JS-Files shouldn't reach the end-user without using an exploit
 
-\*               <- Put whatever you want here
+*node_modules/   <- Modules get put in here by npm. DO NOT include it in your repository, or it will get really big. **DO NOT put private information in there. Node-only packages might not work.**
 
-config.js       <- The Config. Without it, your featherframe application wouldn't work.
+*config.js       <- The Config. Without it, your feather frame application wouldn't work. About everything can be exposed to the end-user. **DO NOT put private information into here**
