@@ -14,6 +14,6 @@ pages/          <- Every js-file in here will be handled as an express endpoint.
 
 *config.js       <- The Config. Without it, your feather frame application wouldn't work. About everything can be exposed to the end-user. 
 
-*public/config.public.js
+*public/config.public.js   <- The public config. It is optional, and doesn't really has a use for it
 
 **DO NOT put private information into here**
