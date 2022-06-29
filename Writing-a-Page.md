@@ -350,3 +350,45 @@ function createID() {
 ```
 
 ## Context
+A Context is a way to expose an API to other components. To create one, export `createContext` from `/framework`. To use one, export `useContext` from `/framework`.
+
+`createContext` takes the API (an object, function, etc) and a key. `useContext` takes that key and returns the corresponding API. `createContext` should be called in an Component, that is above everything else.
+
+example:
+```js
+// /public/components/api/APIContext.js
+import { createContext } from "/framework";
+import API from "./api/index.js";
+
+export default function exampleAPIContext() {
+  createContext(API, "API");
+}
+```
+
+```js
+// /public/pages/projects.js
+import { html, useContext } from "/framework";
+
+export async function render() {
+  const { fetchProjects, projectBuilder, pageBuilder } = useContext("API");
+  
+  const projects = new ProjectBuilder({ simple: true }).build().compile().render(await fetchProjects());
+
+  return html`<${pageBuilder} type="flat">${projects}<//>`;
+}
+
+```js
+// /public/App.js
+import { html, render, App } from "/framework";
+import exampleAPIContext from "./components/api/APIContext.js";
+import NavigationBuilder from "./components/navigation.js";
+
+render(()={
+  const navbar = new NavigationBuilder("desktop-linux").build().compile().render;
+
+  return html`<${exampleAPIContext}>
+    <${navbar} />
+    <${App} />
+  <//>`
+})
+```
