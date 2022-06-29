@@ -12,8 +12,10 @@ pages/          <- Every js-file in here will be handled as an express endpoint.
 
 *node_modules/   <- Modules get put in here by npm. DO NOT include it in your repository, or it will get really big. **DO NOT put private information in there. Node-only packages might not work.**
 
-*config.js       <- The Config. Without it, your feather frame application wouldn't work. About everything can be exposed to the end-user. 
+*config.js                <- The Config. Without it, your feather frame application wouldn't work. About everything can be exposed to the end-user. 
 
 *public/config.public.js   <- The public config. It is optional, and doesn't really has a use for it
 
-**DO NOT put private information into here**
+*public/App.js             <- the app outline goes here
+
+***DO NOT put private information into here**
