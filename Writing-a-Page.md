@@ -12,6 +12,19 @@ ${""//HTM goes here}
 `)
 ```
 
+Example:
+```js
+import { html, App, render } from "/framework";
+import Navbar from "./components/Navbar.js";
+
+render(()=>
+  html`
+  <${Navbar} />
+  <${App} />
+  `
+)
+```
+
 To write a Page, you need to first include some things. These are usually from /framework. It will be available at all times. (except when something broke :<)
 
 ```js
