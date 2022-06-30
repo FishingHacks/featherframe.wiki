@@ -1,7 +1,7 @@
 First, you need to create the outline. Do that by creating the File `App.js` in `/public`.
-In that, you'll import `html`, `App` and `render` from `/framework`:
+In that, you'll const `html`, `App` and `render` from `/framework`:
 ```js
-import { html, App, render } from "/framework";
+const { html, App, render } = require("framework");
 ```
 
 next off, call the render function, and put you global site there (iex. Navbars, provider, ...). The App-Component is going to render out the Application:
@@ -14,8 +14,8 @@ ${""//HTM goes here}
 
 Example:
 ```js
-import { html, App, render } from "/framework";
-import Navbar from "./components/Navbar.js";
+const { html, App, render } = require("featherframe");
+const Navbar from "./components/Navbar.js";
 
 render(()=>
   html`
@@ -28,7 +28,7 @@ render(()=>
 To write a Page, you need to first include some things. These are usually from /framework. It will be available at all times. (except when something broke :<)
 
 ```js
-import {html, render} from "/framework"
+const {html, render} = require("featherframe");
 ```
 
 you usually start with exporting a render method. This method can be asynchronous. It should return HTM:
@@ -44,7 +44,7 @@ ${""//HTM goes here}
 
 # How to set/get the Title of the current page:
 ```js
-import {setTile, getTile} from "/framework";
+const {setTile, getTile} = require("featherframe");
 
 function appendTitle(text) {
     setTitle(getTitle() + text);
@@ -52,10 +52,10 @@ function appendTitle(text) {
 ```
 
 # States
-The build-in function useState and useIDState can bw imported from "/framework".
+The build-in function useState and useIDState can bw consted = require("featherframe").
 
 ```js
-import {render, html, useState, useIDState} from "/framework";
+const {render, html, useState, useIDState} = require("featherframe");
 
 export function render() {
     let [countOne, setCountOne] = useIDState("counter1", 0);
@@ -73,7 +73,7 @@ export function render() {
 
 ## Including JS and CSS files
 ```js
-import { requireScript, requireCSS } from "/framework";
+const { requireScript, requireCSS } = require("featherframe");
 
 requireScript("path-to-script")
 requireCSS("path-to-css");
@@ -83,14 +83,14 @@ requireCSS("path-to-css");
 Effects will be called after render, when the requirements changed.
 To use Effects, export `useEffect` from `/framework`:
 ```js
-import { useEffect } from "/framework"
+const { useEffect } = require("featherframe");
 ```
 
 `useEffect` can be called with a callback and requirements. If the requirements are not given, 0 or false, it will execute after every render. If the callback returns a function, it will be called before the next time the callback is called.
 
 Example:
 ```js
-import { useEffect } from "/framework"
+const { useEffect } = require("featherframe");
 
 export function render() {
 
@@ -113,7 +113,7 @@ References work like states, with some changes:
 
 Example:
 ```js
-import { useRef, html } from "/framework";
+const { useRef, html } = require("featherframe");
 
 export function render() {
    const loadingRef = useRef(null);
@@ -136,7 +136,7 @@ action.payload is the payload
 example:
 ```js
 import notification from "./notification.js";
-import { createContext, useReducer, useContext, html } from "/framework";
+const { createContext, useReducer, useContext, html } = require("featherframe");
 
 export default function NotificationProvider(props, children) {
   const [notifications, dispatch] = useReducer((state, action) => {
@@ -370,7 +370,7 @@ A Context is a way to expose an API to other components. To create one, export `
 example:
 ```js
 // /public/components/api/APIContext.js
-import { createContext } from "/framework";
+const { createContext } = require("featherframe");
 import API from "./api/index.js";
 
 export default function exampleAPIContext() {
@@ -380,7 +380,7 @@ export default function exampleAPIContext() {
 
 ```js
 // /public/pages/projects.js
-import { html, useContext } from "/framework";
+const { html, useContext } = require("featherframe");
 
 export async function render() {
   const { fetchProjects, projectBuilder, pageBuilder } = useContext("API");
@@ -389,10 +389,11 @@ export async function render() {
 
   return html`<${pageBuilder} type="flat">${projects}<//>`;
 }
+```
 
 ```js
 // /public/App.js
-import { html, render, App } from "/framework";
+const { html, render, App } = require("featherframe");
 import exampleAPIContext from "./components/api/APIContext.js";
 import NavigationBuilder from "./components/navigation.js";
 
