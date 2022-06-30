@@ -7,20 +7,18 @@ After that, we can use the `require` function to get the exports.
 Example:
 
 ```js
-import { html, render, loadModules, require } from "/framework";
+const { html, render, loadModules } = require("framework");
 import { App } from "../components/App.js";
 
-(async function() {
+export async function render() {
     await loadModules(["ffhooks", "ffrouter"]);
     const { useDocTitle } = require("ffhooks");
-    const { getSiteName }
+    import { getArticleName } from "../api/index.js";
 
-    render(()=>{
-        useDocTitle("Blog - " + getSiteName());
+        useDocTitle("Blog - " + getArticleName());
 
         return html`<App />`;
-    })
-})();
+}
 ```
 
 Errors while loading Modules will be logged in the console.
