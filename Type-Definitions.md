@@ -9,6 +9,10 @@ interface Config {
   launch?: Array<string>;
 };
 
+interface PublicConfig {
+  logEvents?: boolean
+};
+
 type VNodeArray = Array<VNode|string|VNodeArray>;
 
 function html(...html: TaggedTemplate): VNodeArray;
