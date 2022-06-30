@@ -4,35 +4,35 @@
 Hooks hook into the render engine to give you more control.
 
 ## useState
-You can import useState from /framework. Calling it with the initialValue as argument gives you an array with the value and a function to set the Value.
+You can import useState from framework. Calling it with the initialValue as argument gives you an array with the value and a function to set the Value.
 
 Example:
 ```js
-import {render, html, useState} from "/framework";
+const {html, useState} = require("framework");
 
 
-render(()=>{
+function render() {
 const [counter, setCounter] = useState(0);
 
 return html`<p>${counter}</p>
 <button onclick=${()=>setCounter(counter + 1)}+ 1</button>`
-});
+}
 ```
 
 ## useIDState
-You can import useIDState from /framework. Calling it with the initialValue and key as arguments gives you an array with the value and a function to set the Value.
+You can import useIDState from framework. Calling it with the initialValue and key as arguments gives you an array with the value and a function to set the Value.
 
 Example:
 ```js
-import {render, html, useIDState} from "/framework";
+const {html, useIDState} = require("framework");
 
 
-render(()=>{
+export function render() {
 const [counter, setCounter] = useIDState(0, "counter");
 
 return html`<p>${counter}</p>
 <button onclick=${()=>setCounter(counter + 1)}+ 1</button>`
-});
+}
 ```
 This should give you a page with a number and a button labeled '+ 1'. On Press of the button, the Number counts up.
 
@@ -44,15 +44,15 @@ supplying the reference in the attribute ref to a Tag will set ref.current to th
 
 Example:
 ```js
-import {html, render, useEffect, useRef} from "/framework"
+const {html, useEffect, useRef} = require("framework");
 
-render(()=>{
+function render() {
 const pref = useRef(null);
 
 useEffect(()=>pref.current.textContent="custom text", pref);
 
 return html`<p ref=${pref}>placeholder text</p>`
-})
+}
 ```
 The page should only contain a p-element with the text content 'custom text'
 
@@ -62,16 +62,16 @@ calling it with the function to execute and the value, if changed determines if 
 
 example:
 ```js
-import {html, render, useEffect, useRef} from "/framework"
+const {html, useEffect, useRef} = require("framework");
 
-render(()=>{
+function render() {
 const pref = useRef(null);
 
 useEffect(()=>console.log("mounted!"), 0); // <- onMount
 useEffect(()=>pref.current.textContent="custom text", pref); <- runs, whenever pref changes (every render, as every render there will be a new HTMLElement created)
 
 return html`<p ref=${pref}>placeholder text</p>`
-})
+}
 ```
 This should give you on mount (load) the console output 'mounted!'
 The page should only contain a p-element with the text content 'custom text'
