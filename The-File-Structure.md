@@ -18,4 +18,6 @@ pages/          <- Every js-file in here will be handled as an express endpoint.
 
 *public/App.js             <- the app outline goes here
 
+.build.json <- build file. Messing with it will likely cause the application to break. Generated using featherframe --build \<project-directory\>
+
 ***DO NOT put private information into here**
