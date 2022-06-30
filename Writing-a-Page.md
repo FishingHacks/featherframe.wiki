@@ -1,7 +1,7 @@
 First, you need to create the outline. Do that by creating the File `App.js` in `/public`.
-In that, you'll const `html`, `App` and `render` from `/framework`:
+In that, you'll const `html`, `App` and `render` from `featherframe`:
 ```js
-const { html, App, render } = require("framework");
+const { html, App, render } = require("featherframe");
 ```
 
 next off, call the render function, and put you global site there (iex. Navbars, provider, ...). The App-Component is going to render out the Application:
@@ -25,7 +25,7 @@ render(()=>
 )
 ```
 
-To write a Page, you need to first include some things. These are usually from /framework. It will be available at all times. (except when something broke :<)
+To write a Page, you need to first include some things. These are usually from `featherframe`. It will be available at all times. (except when something broke :<)
 
 ```js
 const {html, render} = require("featherframe");
@@ -81,7 +81,7 @@ requireCSS("path-to-css");
 
 ## Effects
 Effects will be called after render, when the requirements changed.
-To use Effects, export `useEffect` from `/framework`:
+To use Effects, export `useEffect` from `featherframe`:
 ```js
 const { useEffect } = require("featherframe");
 ```
@@ -128,7 +128,7 @@ export function render() {
 ```
 
 ## Reducer
-Reducer also work useState-alike. To use Reducer, again, export `useReducer` from `/framework`. Reducer takes as arguments a function, that takes as arguments the current state, and the action, and it should return a the new state. The second argument to useReducer is the initialValue.
+Reducer also work useState-alike. To use Reducer, again, export `useReducer` from `featherframe`. Reducer takes as arguments a function, that takes as arguments the current state, and the action, and it should return a the new state. The second argument to useReducer is the initialValue.
 
 naming conventions for actions:
 action.type should be the capital action
@@ -363,7 +363,7 @@ function createID() {
 ```
 
 ## Context
-A Context is a way to expose an API to other components. To create one, export `createContext` from `/framework`. To use one, export `useContext` from `/framework`.
+A Context is a way to expose an API to other components. To create one, export `createContext` from `featherframe`. To use one, export `useContext` from `featherframe`.
 
 `createContext` takes the API (an object, function, etc) and a key. `useContext` takes that key and returns the corresponding API. `createContext` should be called in an Component, that is above everything else.
 
