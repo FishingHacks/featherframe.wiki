@@ -7,7 +7,7 @@ After that, we can use the `require` function to get the exports.
 Example:
 
 ```js
-const { html, render, loadModules } = require("framework");
+const { html, render, loadModules } = require("featherframe");
 import { App } from "../components/App.js";
 
 export async function render() {
