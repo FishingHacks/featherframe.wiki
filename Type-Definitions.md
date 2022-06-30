@@ -43,6 +43,8 @@ function useReducer<T>(reducer: (state: T, action: {type: string, payload: any})
 function createContext<T>(value: T, contextName: string): string;
 function useContext<T>(contextName: string): T;
 
+function goto(pathname: string): void;
+
 /**
 path should contain every key in T, prefixed by ':'.
 Express-alike pathmatching
@@ -52,4 +54,4 @@ function matchpath<T>(path: string, pathname: string=window.location.pathname): 
 function h(tag: string, attributes?: {[name]: string, events: {[name]: string}}, ...children: VNodeArray): VNode;
 ```
 
-everything should be exported from "/framework". I don't know, how to make proper typings :<
+everything should be exported from framework.
