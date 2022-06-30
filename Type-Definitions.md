@@ -17,7 +17,7 @@ function render(nodes: async ()=>Array<VNode>|()=>Array<VNode>, mnt: HTMLElement
 function rerender(): void;
 
 function loadModules(modules: Array<string>): Promise<void>;
-function require<T>(module: string): T;
+function require<T>(module: string): T|Promise<T>;
 
 function App(props: {[name: string]: any}, children: Array<VNode>): Array<VNode>;
 
@@ -47,3 +47,5 @@ function matchpath<T>(path: string, pathname: string=window.location.pathname): 
 
 function h(tag: string, attributes?: {[name]: string, events: {[name]: string}}, ...children: VNodeArray): VNode;
 ```
+
+everything should be exported from "/framework". I don't know, how to make proper typings :<
